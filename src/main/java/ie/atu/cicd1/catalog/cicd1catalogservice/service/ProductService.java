@@ -1,5 +1,7 @@
 package ie.atu.cicd1.catalog.cicd1catalogservice.service;
 
+import ie.atu.cicd1.catalog.cicd1catalogservice.DTO.CreateProductRequest;
+import ie.atu.cicd1.catalog.cicd1catalogservice.model.Category;
 import ie.atu.cicd1.catalog.cicd1catalogservice.model.Product;
 import ie.atu.cicd1.catalog.cicd1catalogservice.repository.CategoryRepository;
 import ie.atu.cicd1.catalog.cicd1catalogservice.repository.ProductRepository;
@@ -39,4 +41,17 @@ public class ProductService {
     public List<Product>getByMinimumPrice(BigDecimal minPrice){
         return repository.findByMinimumPrice(minPrice);
     }
-}
+
+    public Product createProduct(CreateProductRequest request) {
+        Category category = categoryRepository
+                .findById(request.categoryId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "Category not found"));
+
+        Product product = new Product();
+        product.setName(request.name());
+        product.setPrice(request.price());
+        product.setCategory(category);
+
+        return repository.save(product);
+    }}
