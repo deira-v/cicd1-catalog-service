@@ -1,6 +1,7 @@
 package ie.atu.cicd1.catalog.cicd1catalogservice.controller;
 
 
+import ie.atu.cicd1.catalog.cicd1catalogservice.DTO.CreateProductRequest;
 import ie.atu.cicd1.catalog.cicd1catalogservice.model.Product;
 import ie.atu.cicd1.catalog.cicd1catalogservice.service.ProductService;
 import org.springframework.http.HttpStatus;
@@ -13,7 +14,6 @@ import java.util.List;
 @RequestMapping("/products")
 public class ProductController {
     private final ProductService service;
-    private ProductService productService;
 
     public ProductController(ProductService service) {
         this.service = service;
@@ -26,8 +26,8 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Product create(@RequestBody Product product) {
-        return service.create(product);
+    public Product create(@RequestBody CreateProductRequest request) {
+        return service.createProduct(request);
     }
 
     @GetMapping("/{id}")
@@ -37,6 +37,13 @@ public class ProductController {
 
     @GetMapping("/min-price")
     public List<Product>getByMinimumPrice(@RequestParam("price")BigDecimal price){
-        return productService.getByMinimumPrice(price);
+        return service.getByMinimumPrice(price);
     }
+
+    @GetMapping("/by-category")
+    public List<Product> getByCategoryName(
+            @RequestParam("name") String name) {
+        return service.getByCategoryName(name);
+    }
+
 }

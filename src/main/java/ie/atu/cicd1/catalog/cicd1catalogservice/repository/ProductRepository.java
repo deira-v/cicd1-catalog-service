@@ -9,11 +9,22 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
+
     @Query("""
-        SELECT p 
-        FROM Product p 
-        WHERE p.price >= :minprice 
+        SELECT p
+        FROM Product p
+        WHERE p.price >= :minPrice
         ORDER BY p.price ASC
         """)
-    List<Product>findByMinimumPrice(@Param("minPrice")BigDecimal minPrice);
+    List<Product> findByMinimumPrice(
+            @Param("minPrice") BigDecimal minPrice);
+
+    @Query("""
+        SELECT p
+        FROM Product p
+        JOIN p.category c
+        WHERE c.name = :name
+        """)
+    List<Product> findByCategoryName(
+            @Param("name") String name);
 }

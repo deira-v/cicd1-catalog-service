@@ -54,4 +54,10 @@ public class ProductService {
         product.setCategory(category);
 
         return repository.save(product);
-    }}
+    }
+
+    public List<Product> getByCategoryName(String name) {
+        return repository.findByCategoryName(name);
+    }
+
+}
